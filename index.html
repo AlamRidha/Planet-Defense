@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planet Defense</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom style for aiming cursor -->
+    <style>
+      #canvas.playing {
+        cursor: url("https://marclopezavila.github.io/planet-defense-game/img/aim_red.png")
+            17.5 17.5,
+          auto !important;
+      }
+    </style>
+  </head>
+
+  <body
+    class="relative flex items-center justify-center w-screen h-screen overflow-hidden bg-black bg-cover bg-center"
+    style="background-image: url('space.jpg')"
+  >
+    <!-- Game Canvas -->
+    <canvas
+      id="canvas"
+      class="absolute inset-0 w-full h-full cursor-default transition-all duration-200"
+    ></canvas>
+
+    <!-- Overlay Start -->
+    <div
+      id="startOverlay"
+      class="absolute inset-0 flex flex-col items-center justify-center text-center text-white bg-black/70 backdrop-blur-sm z-20 transition-all duration-700"
+    >
+      <h1 class="text-5xl font-bold mb-6">🌍 Planet Defense</h1>
+      <p class="text-lg mb-8 max-w-md">
+        Defend your planet from the incoming asteroids!<br />
+        Click below to start your mission.
+      </p>
+      <button
+        id="startBtn"
+        class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white text-lg font-semibold rounded-lg shadow-lg transition"
+      >
+        Start Game
+      </button>
+    </div>
+
+    <!-- Overlay Game Over -->
+    <div
+      id="gameOverOverlay"
+      class="absolute inset-0 hidden flex-col items-center justify-center text-center text-white bg-black/70 backdrop-blur-sm z-20 transition-all duration-700"
+    >
+      <h2 class="text-4xl font-bold mb-4">💀 Game Over</h2>
+      <p id="finalScore" class="text-lg mb-6"></p>
+      <button
+        id="restartBtn"
+        class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white text-lg font-semibold rounded-lg shadow-lg transition"
+      >
+        Restart Game
+      </button>
+    </div>
+
+    <!-- Top HUD -->
+    <div
+      id="hud"
+      class="absolute top-4 left-4 text-white font-mono text-sm bg-black/40 px-4 py-2 rounded-lg shadow-md backdrop-blur-sm hidden"
+    >
+      <p>
+        <i class="fas fa-meteor text-yellow-400"></i>
+        <span id="scoreLabel">Destroyed: 0</span>
+      </p>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+
+    <!-- Overlay Controls Script -->
+    <script>
+      const startBtn = document.getElementById("startBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      const startOverlay = document.getElementById("startOverlay");
+      const gameOverOverlay = document.getElementById("gameOverOverlay");
+      const hud = document.getElementById("hud");
+      const scoreLabel = document.getElementById("scoreLabel");
+      const finalScore = document.getElementById("finalScore");
+
+      // Fungsi untuk mulai game
+      startBtn.addEventListener("click", () => {
+        startOverlay.classList.add("opacity-0");
+        setTimeout(() => {
+          startOverlay.classList.add("hidden");
+          hud.classList.remove("hidden");
+          // Jalankan game script utama
+          game();
+        }, 600);
+      });
+
+      // Restart game
+      restartBtn.addEventListener("click", () => {
+        gameOverOverlay.classList.add("hidden");
+        hud.classList.remove("hidden");
+        game(); // panggil ulang fungsi game dari script.js
+      });
+
+      // Tangkap event dari script.js (opsional)
+      // Misalnya kamu bisa update skor real-time seperti ini dari script.js:
+      // document.dispatchEvent(new CustomEvent("scoreUpdate", { detail: 10 }));
+      document.addEventListener("scoreUpdate", (e) => {
+        scoreLabel.textContent = "Destroyed: " + e.detail;
+      });
+
+      document.addEventListener("gameOver", (e) => {
+        hud.classList.add("hidden");
+        finalScore.textContent = "Total destroyed: " + e.detail;
+        gameOverOverlay.classList.remove("hidden");
+      });
+    </script>
+  </body>
+</html>

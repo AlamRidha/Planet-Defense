@@ -1,0 +1,6 @@
+/* style.css */
+#canvas.playing {
+  cursor: url("https://marclopezavila.github.io/planet-defense-game/img/aim_red.png")
+      17.5 17.5,
+    auto !important;
+}
