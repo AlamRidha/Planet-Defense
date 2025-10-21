@@ -97,6 +97,8 @@
         setTimeout(() => {
           startOverlay.classList.add("hidden");
           hud.classList.remove("hidden");
+          // Reset score display sebelum mulai game
+          scoreLabel.textContent = "Destroyed: 0";
           // Jalankan game script utama
           game();
         }, 600);
@@ -106,12 +108,12 @@
       restartBtn.addEventListener("click", () => {
         gameOverOverlay.classList.add("hidden");
         hud.classList.remove("hidden");
+        // Reset score display sebelum restart
+        scoreLabel.textContent = "Destroyed: 0";
         game(); // panggil ulang fungsi game dari script.js
       });
 
-      // Tangkap event dari script.js (opsional)
-      // Misalnya kamu bisa update skor real-time seperti ini dari script.js:
-      // document.dispatchEvent(new CustomEvent("scoreUpdate", { detail: 10 }));
+      // Tangkap event dari script.js
       document.addEventListener("scoreUpdate", (e) => {
         scoreLabel.textContent = "Destroyed: " + e.detail;
       });
